@@ -1,0 +1,187 @@
+const el = (tag, attrs = {}, ...children) => {
+  const elem = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k.startsWith('on')) elem.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'className') elem.className = v;
+    else elem.setAttribute(k, v);
+  });
+  children.flat().forEach(c => {
+    if (typeof c === 'string') elem.appendChild(document.createTextNode(c));
+    else if (c instanceof Node) elem.appendChild(c);
+  });
+  return elem;
+};
+
+const container = (...children) => el('div', { className: 'page' }, ...children);
+
+/* ---------- Home / About ---------- */
+const HomePage = () => container(
+  el('section', { className: 'hero' },
+    el('div', { className: 'avatar' }, 'GP'),
+    el('h1', {}, 'Germán Pacheco Castillo'),
+    el('p', { className: 'title' }, 'Sr Associate Data Analyst @ KTSA - KPMG Technology Services Americas'),
+    el('p', { className: 'tagline' },
+      'Analista de datos con experiencia en transformación digital, visualización de datos y automatización de procesos. Apasionado por convertir datos complejos en insights accionables.'
+    ),
+    el('div', { className: 'cta-buttons' },
+      el('a', { className: 'btn btn-primary', href: '#/contacto' }, '📬', ' Contáctame'),
+      el('a', { className: 'btn btn-outline', href: '#/experiencia' }, '📋', ' Ver Experiencia'),
+    )
+  ),
+  el('section', {},
+    el('h2', { className: 'section-title' }, 'Acerca de mí'),
+    el('p', { className: 'section-subtitle' }, 'Conoce más sobre mi trayectoria profesional'),
+    el('div', { className: 'card' },
+      el('p', {},
+        'Dedicated Data Analyst with a background in Computer Engineering and specialized experience in tax services. ',
+        'I focus on turning complex data into clear, actionable insights for teams. ',
+        'My expertise includes data visualization and analysis using Alteryx (Designer Core & Advanced) and Microsoft Power Platform. ',
+        "I'm also proficient in Python and SQL, which I use daily to solve business challenges and drive better decisions."
+      )
+    )
+  )
+);
+
+/* ---------- Experience ---------- */
+const ExperiencePage = () => container(
+  el('h2', { className: 'section-title' }, 'Experiencia Profesional'),
+  el('p', { className: 'section-subtitle' }, 'Mi trayectoria en el mundo del análisis de datos'),
+
+  el('div', { className: 'card' },
+    el('div', { className: 'card-header' },
+      el('div', {},
+        el('h3', {}, 'Sr Associate, Data Analytics'),
+        el('p', { className: 'subtitle' }, 'KTSA - KPMG Technology Services Americas'),
+      ),
+      el('span', { className: 'date' }, 'nov. 2025 - Presente · 8 meses'),
+    ),
+    el('p', {}, 'Diseño y optimización de procesos de transformación de datos utilizando Alteryx para cumplir con requisitos técnicos fiscales complejos.')
+  ),
+
+  el('div', { className: 'card' },
+    el('div', { className: 'card-header' },
+      el('div', {},
+        el('h3', {}, 'Data Analyst Corporate Tax - Specialized Tax Services - Associate 2'),
+        el('p', { className: 'subtitle' }, 'PwC México'),
+      ),
+      el('span', { className: 'date' }, 'dic. 2023 - nov. 2025 · 2 años'),
+    ),
+    el('p', {}, 'Análisis de datos para servicios fiscales especializados, generando insights para la toma de decisiones en el área de Corporate Tax.')
+  )
+);
+
+/* ---------- Education ---------- */
+const EducationPage = () => container(
+  el('h2', { className: 'section-title' }, 'Educación'),
+  el('p', { className: 'section-subtitle' }, 'Mi formación académica'),
+
+  el('div', { className: 'card' },
+    el('div', { className: 'card-header' },
+      el('div', {},
+        el('h3', {}, 'Master in Information Technology and Analytical Intelligence'),
+        el('p', { className: 'subtitle' }, 'Universidad Anáhuac'),
+      ),
+      el('span', { className: 'date' }, 'sept. 2025 - mar. 2028'),
+    ),
+    el('p', {}, 'Computer/Information Technology Administration and Management')
+  ),
+
+  el('div', { className: 'card' },
+    el('div', { className: 'card-header' },
+      el('div', {},
+        el('h3', {}, 'Ingeniería en Ciencias de la Computación'),
+        el('p', { className: 'subtitle' }, 'UAM Universidad Autónoma Metropolitana'),
+      ),
+      el('span', { className: 'date' }, '2018 - 2022'),
+    ),
+    el('p', {}, 'Formación integral en ciencias de la computación con enfoque en desarrollo de software y análisis de datos.')
+  )
+);
+
+/* ---------- Skills ---------- */
+const SkillsPage = () => container(
+  el('h2', { className: 'section-title' }, 'Habilidades'),
+  el('p', { className: 'section-subtitle' }, 'Principales competencias y certificaciones'),
+
+  el('h3', { style: 'margin-bottom:16px;font-size:1.1rem' }, '💡 Aptitudes Principales'),
+  el('div', { className: 'skills-grid' },
+    ...['Information Technology', 'Artificial Intelligence (AI)', 'Database Management System (DBMS)',
+        'Data Visualization', 'Data Analysis', 'Python', 'SQL', 'Alteryx',
+        'Microsoft Power Platform', 'Tax Technology'].map(s =>
+      el('div', { className: 'skill-tag' }, s)
+    )
+  ),
+
+  el('h3', { style: 'margin:36px 0 16px;font-size:1.1rem' }, '📜 Certificaciones'),
+  el('div', { className: 'cert-grid' },
+    el('div', { className: 'cert-card' },
+      el('h4', {}, 'EF SET English Certificate 65/100 (C1 Advanced)'),
+      el('p', { className: 'cert-org' }, 'EF Standard English Test'),
+    ),
+    el('div', { className: 'cert-card' },
+      el('h4', {}, 'Alteryx Foundational Micro Credential'),
+      el('p', { className: 'cert-org' }, 'Alteryx'),
+    ),
+    el('div', { className: 'cert-card' },
+      el('h4', {}, 'Digital Acumen'),
+      el('p', { className: 'cert-org' }, 'KPMG'),
+    ),
+    el('div', { className: 'cert-card' },
+      el('h4', {}, 'Confident Communication for Introverts'),
+      el('p', { className: 'cert-org' }, 'LinkedIn Learning'),
+    ),
+    el('div', { className: 'cert-card' },
+      el('h4', {}, 'Change Management Foundations'),
+      el('p', { className: 'cert-org' }, 'LinkedIn Learning'),
+    ),
+  )
+);
+
+/* ---------- Contact ---------- */
+const ContactPage = () => container(
+  el('h2', { className: 'section-title' }, 'Contacto'),
+  el('p', { className: 'section-subtitle' }, 'Estemos en contacto'),
+
+  el('div', { className: 'contact-grid' },
+    el('div', { className: 'contact-info' },
+      el('div', { className: 'contact-item' },
+        el('div', { className: 'contact-icon' }, '📧'),
+        el('div', {},
+          el('h4', {}, 'Email'),
+          el('a', { href: 'mailto:germanpachecocas@gmail.com' }, 'germanpachecocas@gmail.com'),
+        ),
+      ),
+      el('div', { className: 'contact-item' },
+        el('div', { className: 'contact-icon' }, '📱'),
+        el('div', {},
+          el('h4', {}, 'Teléfono'),
+          el('span', {}, '771 216 2893'),
+        ),
+      ),
+      el('div', { className: 'contact-item' },
+        el('div', { className: 'contact-icon' }, '💼'),
+        el('div', {},
+          el('h4', {}, 'LinkedIn'),
+          el('a', { href: 'https://www.linkedin.com/in/germanpachcast', target: '_blank', rel: 'noopener' },
+            '/in/germanpachcast'),
+        ),
+      ),
+    ),
+    el('div', { className: 'linkedin-card' },
+      el('div', { className: 'li-icon' }, '🔗'),
+      el('h3', {}, 'Conéctate conmigo en LinkedIn'),
+      el('p', {}, 'Sigue mi trayectoria profesional y descubre más sobre mi experiencia en análisis de datos.'),
+      el('a', { className: 'btn btn-primary', href: 'https://www.linkedin.com/in/germanpachcast', target: '_blank', rel: 'noopener' },
+        'Visitar LinkedIn'),
+    ),
+  )
+);
+
+/* ---------- 404 ---------- */
+const NotFoundPage = () => container(
+  el('div', { style: 'text-align:center;padding:80px 0' },
+    el('h1', { style: 'font-size:4rem;color:var(--primary);margin-bottom:12px' }, '404'),
+    el('p', { style: 'font-size:1.1rem;color:var(--text-secondary);margin-bottom:24px' }, 'Página no encontrada'),
+    el('a', { className: 'btn btn-primary', href: '#/' }, 'Volver al inicio'),
+  )
+);
