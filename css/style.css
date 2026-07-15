@@ -440,6 +440,21 @@ body {
   font-size: 2.5rem;
 }
 
+/* QR Section */
+.qr-section {
+  text-align: center;
+  margin-top: 48px;
+  padding: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.qr-code {
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
 .linkedin-card p {
   color: var(--text-secondary);
   font-size: .9rem;

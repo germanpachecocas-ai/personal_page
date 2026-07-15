@@ -21,16 +21,16 @@ const HomePage = () => container(
     el('h1', {}, 'Germán Pacheco Castillo'),
     el('p', { className: 'title' }, 'Sr Associate Data Analyst @ KTSA - KPMG Technology Services Americas'),
     el('p', { className: 'tagline' },
-      'Analista de datos con experiencia en transformación digital, visualización de datos y automatización de procesos. Apasionado por convertir datos complejos en insights accionables.'
+      'Data analyst with experience in digital transformation, data visualization, and process automation. Passionate about turning complex data into actionable insights.'
     ),
     el('div', { className: 'cta-buttons' },
-      el('a', { className: 'btn btn-primary', href: '#/contacto' }, '📬', ' Contáctame'),
-      el('a', { className: 'btn btn-outline', href: '#/experiencia' }, '📋', ' Ver Experiencia'),
+      el('a', { className: 'btn btn-primary', href: '#/contacto' }, '📬', ' Contact Me'),
+      el('a', { className: 'btn btn-outline', href: '#/experiencia' }, '📋', ' View Experience'),
     )
   ),
   el('section', {},
-    el('h2', { className: 'section-title' }, 'Acerca de mí'),
-    el('p', { className: 'section-subtitle' }, 'Conoce más sobre mi trayectoria profesional'),
+    el('h2', { className: 'section-title' }, 'About Me'),
+    el('p', { className: 'section-subtitle' }, 'Learn more about my professional journey'),
     el('div', { className: 'card' },
       el('p', {},
         'Dedicated Data Analyst with a background in Computer Engineering and specialized experience in tax services. ',
@@ -44,8 +44,8 @@ const HomePage = () => container(
 
 /* ---------- Experience ---------- */
 const ExperiencePage = () => container(
-  el('h2', { className: 'section-title' }, 'Experiencia Profesional'),
-  el('p', { className: 'section-subtitle' }, 'Mi trayectoria en el mundo del análisis de datos'),
+    el('h2', { className: 'section-title' }, 'Professional Experience'),
+    el('p', { className: 'section-subtitle' }, 'My career in the world of data analysis'),
 
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
@@ -55,25 +55,25 @@ const ExperiencePage = () => container(
       ),
       el('span', { className: 'date' }, 'nov. 2025 - Presente · 8 meses'),
     ),
-    el('p', {}, 'Diseño y optimización de procesos de transformación de datos utilizando Alteryx para cumplir con requisitos técnicos fiscales complejos.')
+    el('p', {}, 'Design and optimization of data transformation processes using Alteryx to meet complex tax technical requirements.')
   ),
 
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
       el('div', {},
         el('h3', {}, 'Data Analyst Corporate Tax - Specialized Tax Services - Associate 2'),
-        el('p', { className: 'subtitle' }, 'PwC México'),
+        el('p', { className: 'subtitle' }, 'PwC Mexico'),
       ),
-      el('span', { className: 'date' }, 'dic. 2023 - nov. 2025 · 2 años'),
+      el('span', { className: 'date' }, 'Dec 2023 - Nov 2025 · 2 years'),
     ),
-    el('p', {}, 'Análisis de datos para servicios fiscales especializados, generando insights para la toma de decisiones en el área de Corporate Tax.')
+    el('p', {}, 'Data analysis for specialized tax services, generating insights for decision-making in the Corporate Tax area.')
   )
 );
 
 /* ---------- Education ---------- */
 const EducationPage = () => container(
-  el('h2', { className: 'section-title' }, 'Educación'),
-  el('p', { className: 'section-subtitle' }, 'Mi formación académica'),
+    el('h2', { className: 'section-title' }, 'Education'),
+    el('p', { className: 'section-subtitle' }, 'My academic background'),
 
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
@@ -94,16 +94,16 @@ const EducationPage = () => container(
       ),
       el('span', { className: 'date' }, '2018 - 2022'),
     ),
-    el('p', {}, 'Formación integral en ciencias de la computación con enfoque en desarrollo de software y análisis de datos.')
+    el('p', {}, 'Comprehensive training in computer science with a focus on software development and data analysis.')
   )
 );
 
 /* ---------- Skills ---------- */
 const SkillsPage = () => container(
-  el('h2', { className: 'section-title' }, 'Habilidades'),
-  el('p', { className: 'section-subtitle' }, 'Principales competencias y certificaciones'),
+  el('h2', { className: 'section-title' }, 'Skills'),
+  el('p', { className: 'section-subtitle' }, 'Key competencies and certifications'),
 
-  el('h3', { style: 'margin-bottom:16px;font-size:1.1rem' }, '💡 Aptitudes Principales'),
+  el('h3', { style: 'margin-bottom:16px;font-size:1.1rem' }, '💡 Key Skills'),
   el('div', { className: 'skills-grid' },
     ...['Information Technology', 'Artificial Intelligence (AI)', 'Database Management System (DBMS)',
         'Data Visualization', 'Data Analysis', 'Python', 'SQL', 'Alteryx',
@@ -112,7 +112,7 @@ const SkillsPage = () => container(
     )
   ),
 
-  el('h3', { style: 'margin:36px 0 16px;font-size:1.1rem' }, '📜 Certificaciones'),
+  el('h3', { style: 'margin:36px 0 16px;font-size:1.1rem' }, '📜 Certifications'),
   el('div', { className: 'cert-grid' },
     el('div', { className: 'cert-card' },
       el('h4', {}, 'PCEP – Certified Entry-Level Python Programmer'),
@@ -184,8 +184,8 @@ const SkillsPage = () => container(
 
 /* ---------- Contact ---------- */
 const ContactPage = () => container(
-  el('h2', { className: 'section-title' }, 'Contacto'),
-  el('p', { className: 'section-subtitle' }, 'Estemos en contacto'),
+  el('h2', { className: 'section-title' }, 'Contact'),
+  el('p', { className: 'section-subtitle' }, "Let's get in touch"),
 
   el('div', { className: 'contact-grid' },
     el('div', { className: 'contact-info' },
@@ -199,7 +199,7 @@ const ContactPage = () => container(
       el('div', { className: 'contact-item' },
         el('div', { className: 'contact-icon' }, '📱'),
         el('div', {},
-          el('h4', {}, 'Teléfono'),
+          el('h4', {}, 'Phone'),
           el('span', {}, '771 216 2893'),
         ),
       ),
@@ -214,11 +214,22 @@ const ContactPage = () => container(
     ),
     el('div', { className: 'linkedin-card' },
       el('div', { className: 'li-icon' }, '🔗'),
-      el('h3', {}, 'Conéctate conmigo en LinkedIn'),
-      el('p', {}, 'Sigue mi trayectoria profesional y descubre más sobre mi experiencia en análisis de datos.'),
+      el('h3', {}, 'Connect with me on LinkedIn'),
+      el('p', {}, 'Follow my professional journey and discover more about my experience in data analysis.'),
       el('a', { className: 'btn btn-primary', href: 'https://www.linkedin.com/in/germanpachcast', target: '_blank', rel: 'noopener' },
-        'Visitar LinkedIn'),
+        'Visit LinkedIn'),
     ),
+  ),
+
+  el('div', { className: 'qr-section' },
+    el('h3', { style: 'margin-bottom:12px;font-size:1.1rem' }, '📱 Scan to visit my portfolio'),
+    el('img', {
+      className: 'qr-code',
+      src: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://germanpachecocas-ai.github.io/personal_page/&color=2563eb',
+      alt: 'QR Code to visit portfolio',
+      width: '200',
+      height: '200',
+    }),
   )
 );
 
@@ -226,7 +237,7 @@ const ContactPage = () => container(
 const NotFoundPage = () => container(
   el('div', { style: 'text-align:center;padding:80px 0' },
     el('h1', { style: 'font-size:4rem;color:var(--primary);margin-bottom:12px' }, '404'),
-    el('p', { style: 'font-size:1.1rem;color:var(--text-secondary);margin-bottom:24px' }, 'Página no encontrada'),
-    el('a', { className: 'btn btn-primary', href: '#/' }, 'Volver al inicio'),
+    el('p', { style: 'font-size:1.1rem;color:var(--text-secondary);margin-bottom:24px' }, 'Page not found'),
+    el('a', { className: 'btn btn-primary', href: '#/' }, 'Back to home'),
   )
 );
