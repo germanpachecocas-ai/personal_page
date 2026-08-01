@@ -21,13 +21,14 @@ const HomePage = () => container(
       el('img', { src: 'assets/profile.jpg', alt: 'Germán Pacheco Castillo' })
     ),
     el('h1', {}, 'Germán Pacheco Castillo'),
-    el('p', { className: 'title' }, 'Senior Data Analyst @ KTSA - KPMG Technology Services Americas'),
+    el('p', { className: 'title' }, 'Senior Data Analyst | Computer Engineer | Business Intelligence'),
     el('p', { className: 'tagline' },
       'Data analyst with experience in consulting, business intelligence, ETL development, and data automation across multinational environments. Passionate about turning complex data into actionable insights.'
     ),
     el('div', { className: 'cta-buttons' },
       el('a', { className: 'btn btn-primary', href: '#/contacto' }, '📬', ' Contact Me'),
       el('a', { className: 'btn btn-outline', href: 'assets/German_Pacheco_CV_2026.pdf', download: 'German_Pacheco_CV_2026.pdf' }, '📄', ' Download CV'),
+      el('a', { className: 'btn btn-outline', href: 'https://github.com/germanpachecocas-ai', target: '_blank', rel: 'noopener' }, '💻', ' GitHub'),
       el('a', { className: 'btn btn-outline', href: '#/experiencia' }, '📋', ' View Experience'),
     )
   ),
