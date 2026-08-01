@@ -17,14 +17,17 @@ const container = (...children) => el('div', { className: 'page' }, ...children)
 /* ---------- Home / About ---------- */
 const HomePage = () => container(
   el('section', { className: 'hero' },
-    el('div', { className: 'avatar' }, 'GP'),
+    el('div', { className: 'avatar' },
+      el('img', { src: 'assets/profile.jpg', alt: 'Germán Pacheco Castillo' })
+    ),
     el('h1', {}, 'Germán Pacheco Castillo'),
-    el('p', { className: 'title' }, 'Sr Associate Data Analyst @ KTSA - KPMG Technology Services Americas'),
+    el('p', { className: 'title' }, 'Senior Data Analyst @ KTSA - KPMG Technology Services Americas'),
     el('p', { className: 'tagline' },
-      'Data analyst with experience in digital transformation, data visualization, and process automation. Passionate about turning complex data into actionable insights.'
+      'Data analyst with experience in consulting, business intelligence, ETL development, and data automation across multinational environments. Passionate about turning complex data into actionable insights.'
     ),
     el('div', { className: 'cta-buttons' },
       el('a', { className: 'btn btn-primary', href: '#/contacto' }, '📬', ' Contact Me'),
+      el('a', { className: 'btn btn-outline', href: 'assets/German_Pacheco_CV_2026.pdf', download: 'German_Pacheco_CV_2026.pdf' }, '📄', ' Download CV'),
       el('a', { className: 'btn btn-outline', href: '#/experiencia' }, '📋', ' View Experience'),
     )
   ),
@@ -33,10 +36,9 @@ const HomePage = () => container(
     el('p', { className: 'section-subtitle' }, 'Learn more about my professional journey'),
     el('div', { className: 'card' },
       el('p', {},
-        'Dedicated Data Analyst with a background in Computer Engineering and specialized experience in tax services. ',
-        'I focus on turning complex data into clear, actionable insights for teams. ',
-        'My expertise includes data visualization and analysis using Alteryx (Designer Core & Advanced) and Microsoft Power Platform. ',
-        "I'm also proficient in Python and SQL, which I use daily to solve business challenges and drive better decisions."
+        'Senior Data Analyst with experience in consulting, business intelligence, ETL development, and data automation across multinational environments. ',
+        'Skilled in Python, Alteryx, VBA, SQL, and Power BI. ',
+        "Currently pursuing a Master's degree in Information Technologies and Artificial Intelligence and expanding expertise through international programs in Digital Twins and Industry 4.0 technologies."
       )
     )
   )
@@ -50,23 +52,47 @@ const ExperiencePage = () => container(
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
       el('div', {},
-        el('h3', {}, 'Sr Associate, Data Analytics'),
-        el('p', { className: 'subtitle' }, 'KTSA - KPMG Technology Services Americas'),
+        el('h3', {}, 'Senior Data Analyst'),
+        el('p', { className: 'subtitle' }, 'KPMG KTSA - KPMG Technology Services Americas'),
       ),
-      el('span', { className: 'date' }, 'Nov 2025 - Present · 8 months'),
+      el('span', { className: 'date' }, 'Nov 2025 - Present'),
     ),
-    el('p', {}, 'Design and optimization of data transformation processes using Alteryx to meet complex tax technical requirements.')
+    el('ul', {},
+      el('li', {}, 'Lead data ingestion and transformation processes for client datasets using Alteryx, Python, and VBA.'),
+      el('li', {}, 'Develop and maintain ETL workflows supporting client engagements.'),
+      el('li', {}, 'Automate data preparation and validation tasks, improving efficiency and data quality.'),
+      el('li', {}, 'Collaborate with cross-functional teams to deliver scalable analytical solutions.'),
+    )
   ),
 
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
       el('div', {},
-        el('h3', {}, 'Data Analyst Corporate Tax - Specialized Tax Services - Associate 2'),
+        el('h3', {}, 'Corporate Tax Data Analyst - Specialized Tax Services'),
         el('p', { className: 'subtitle' }, 'PwC Mexico'),
       ),
-      el('span', { className: 'date' }, 'Dec 2023 - Nov 2025 · 2 years'),
+      el('span', { className: 'date' }, 'Jan 2024 - Nov 2025'),
     ),
-    el('p', {}, 'Data analysis for specialized tax services, generating insights for decision-making in the Corporate Tax area.')
+    el('ul', {},
+      el('li', {}, 'Performed ETL procedures using Alteryx and advanced Excel.'),
+      el('li', {}, 'Developed interactive Power BI dashboards for data-driven decision making.'),
+      el('li', {}, 'Provided consulting and maintenance for VBA automation solutions.'),
+      el('li', {}, 'Designed data modeling strategies for retail clients.'),
+    )
+  ),
+
+  el('div', { className: 'card' },
+    el('div', { className: 'card-header' },
+      el('div', {},
+        el('h3', {}, 'Data Analyst Intern'),
+        el('p', { className: 'subtitle' }, 'Emerson'),
+      ),
+      el('span', { className: 'date' }, 'Apr 2023 - Sep 2023'),
+    ),
+    el('ul', {},
+      el('li', {}, 'Conducted data analysis and created BI reports.'),
+      el('li', {}, 'Assisted in KPI monitoring and dashboard development.'),
+    )
   )
 );
 
@@ -78,7 +104,7 @@ const EducationPage = () => container(
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
       el('div', {},
-        el('h3', {}, 'Master in Information Technology and Analytical Intelligence'),
+        el('h3', {}, 'Master\'s Degree in Information Technologies and Artificial Intelligence'),
         el('p', { className: 'subtitle' }, 'Universidad Anáhuac'),
       ),
       el('span', { className: 'date' }, 'Sep 2025 - Mar 2028'),
@@ -89,12 +115,30 @@ const EducationPage = () => container(
   el('div', { className: 'card' },
     el('div', { className: 'card-header' },
       el('div', {},
-        el('h3', {}, 'Ingeniería en Ciencias de la Computación'),
+        el('h3', {}, 'B.S. Computer Engineering'),
         el('p', { className: 'subtitle' }, 'UAM Universidad Autónoma Metropolitana'),
       ),
       el('span', { className: 'date' }, '2018 - 2022'),
     ),
     el('p', {}, 'Comprehensive training in computer science with a focus on software development and data analysis.')
+  ),
+
+  el('h3', { className: 'section-title', style: 'font-size:1.4rem;margin-top:48px' }, 'International Experience'),
+  el('p', { className: 'section-subtitle' }, 'Academic programs abroad'),
+
+  el('div', { className: 'card' },
+    el('div', { className: 'card-header' },
+      el('div', {},
+        el('h3', {}, 'Digital Twins Specialized Program'),
+        el('p', { className: 'subtitle' }, 'University of Dayton, Ohio, USA'),
+      ),
+      el('span', { className: 'date' }, 'Jul 2026'),
+    ),
+    el('ul', {},
+      el('li', {}, 'Participated in an international academic program focused on Digital Twins technologies and industrial applications.'),
+      el('li', {}, 'Explored digital transformation, simulation, and intelligent systems concepts.'),
+      el('li', {}, 'Collaborated with international faculty and participants on innovation projects.'),
+    )
   )
 );
 
